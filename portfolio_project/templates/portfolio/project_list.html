@@ -1,0 +1,46 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Danh sách dự án - Portfolio{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Danh sách dự án</h1>
+    
+    <!-- Filter by category -->
+    <div class="mb-4">
+        <a href="{% url 'portfolio:project_list' %}" class="btn btn-outline-primary {% if not selected_category %}active{% endif %}">Tất cả</a>
+        {% for category in categories %}
+        <a href="?category={{ category }}" class="btn btn-outline-primary {% if category == selected_category %}active{% endif %}">
+            {{ category|upper }}
+        </a>
+        {% endfor %}
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="row g-4">
+        {% for project in projects %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 project-card shadow-sm">
+                {% if project.image %}
+                <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ project.title }}</h5>
+                    <p class="card-text">{{ project.description|truncatewords:20 }}</p>
+                    <div class="mb-2">
+                        <span class="badge bg-info">{{ project.get_category_display }}</span>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <a href="{% url 'portfolio:project_detail' project.slug %}" class="btn btn-primary">Xem chi tiết</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <p class="text-center text-muted">Không có dự án nào trong danh mục này.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

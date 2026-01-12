@@ -1,0 +1,124 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Trang chủ - Portfolio{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section bg-gradient py-5">
+    <div class="container py-5">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h1 class="display-4 fw-bold mb-3">Xin chào! Tôi là <span class="text-primary">Lập trình viên</span></h1>
+                <p class="lead mb-4">Tôi tạo những trang web đẹp và hiệu quả bằng HTML, CSS, JavaScript và Django.</p>
+                <div class="d-flex gap-3">
+                    <a href="{% url 'portfolio:project_list' %}" class="btn btn-primary btn-lg">Xem dự án</a>
+                    <a href="{% url 'portfolio:contact' %}" class="btn btn-outline-primary btn-lg">Liên hệ tôi</a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="hero-image">
+                    <i class="fas fa-laptop-code fa-10x text-primary opacity-20"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Projects Section -->
+{% if featured_projects %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Dự án nổi bật</h2>
+        <div class="row g-4">
+            {% for project in featured_projects %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 project-card shadow-sm">
+                    {% if project.image %}
+                    <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}">
+                    {% else %}
+                    <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="fas fa-image text-white fa-3x"></i>
+                    </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ project.title }}</h5>
+                        <p class="card-text">{{ project.description|truncatewords:20 }}</p>
+                        <span class="badge bg-info">{{ project.get_category_display }}</span>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a href="{% url 'portfolio:project_detail' project.slug %}" class="btn btn-sm btn-primary">Xem chi tiết</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Skills Section -->
+{% if skills %}
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Kỹ năng của tôi</h2>
+        <div class="row">
+            {% regroup skills by category as skills_by_category %}
+            {% for category in skills_by_category %}
+            <div class="col-md-6 mb-4">
+                <h4 class="mb-3">{{ category.grouper }}</h4>
+                {% for skill in category.list %}
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>{{ skill.name }}</span>
+                        <span class="text-muted">{{ skill.proficiency }}%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-success" style="width: {{ skill.proficiency }}%"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Latest Blog Posts -->
+{% if latest_posts %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Blog mới nhất</h2>
+        <div class="row g-4">
+            {% for post in latest_posts %}
+            <div class="col-md-6 col-lg-4">
+                <article class="card h-100 blog-card shadow-sm">
+                    {% if post.featured_image %}
+                    <img src="{{ post.featured_image.url }}" class="card-img-top" alt="{{ post.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <small class="text-muted">{{ post.published_at|date:"d/m/Y" }}</small>
+                        <h5 class="card-title mt-2">{{ post.title }}</h5>
+                        <p class="card-text">{{ post.excerpt|truncatewords:15 }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a href="{% url 'portfolio:blog_detail' post.slug %}" class="btn btn-sm btn-primary">Đọc thêm</a>
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="mb-4">Bạn có một dự án tuyệt vời?</h2>
+        <p class="lead mb-4">Hãy liên hệ với tôi để thảo luận về nó</p>
+        <a href="{% url 'portfolio:contact' %}" class="btn btn-light btn-lg">Bắt đầu dự án</a>
+    </div>
+</section>
+{% endblock %}

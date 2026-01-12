@@ -1,0 +1,23 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Gửi thành công - Portfolio{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-6 mx-auto text-center">
+            <div class="card shadow-lg">
+                <div class="card-body p-5">
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                    </div>
+                    <h2 class="mb-3">Cảm ơn bạn!</h2>
+                    <p class="lead mb-4">Tin nhắn của bạn đã được gửi thành công.</p>
+                    <p class="text-muted mb-4">Tôi sẽ liên hệ lại với bạn trong thời gian sớm nhất.</p>
+                    <a href="{% url 'portfolio:index' %}" class="btn btn-primary btn-lg">Quay lại trang chủ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

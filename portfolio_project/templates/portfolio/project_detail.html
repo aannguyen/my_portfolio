@@ -1,0 +1,78 @@
+{% extends 'base/base.html' %}
+
+{% block title %}{{ project.title }} - Portfolio{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <a href="{% url 'portfolio:project_list' %}" class="btn btn-outline-secondary mb-4">&larr; Quay lại</a>
+    
+    <div class="row">
+        <div class="col-lg-8">
+            {% if project.image %}
+            <img src="{{ project.image.url }}" alt="{{ project.title }}" class="img-fluid rounded mb-4">
+            {% endif %}
+            
+            <h1 class="mb-3">{{ project.title }}</h1>
+            <p class="lead">{{ project.description }}</p>
+            
+            <div class="mb-4">
+                <h4>Công nghệ sử dụng:</h4>
+                <div class="d-flex flex-wrap gap-2">
+                    {% for tech in project.technologies|split:"," %}
+                    <span class="badge bg-primary">{{ tech|trim }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="mb-4">
+                {% if project.project_url or project.github_url %}
+                <h4>Liên kết:</h4>
+                <div class="d-flex gap-3">
+                    {% if project.project_url %}
+                    <a href="{{ project.project_url }}" target="_blank" class="btn btn-primary">
+                        <i class="fas fa-external-link-alt"></i> Xem dự án
+                    </a>
+                    {% endif %}
+                    {% if project.github_url %}
+                    <a href="{{ project.github_url }}" target="_blank" class="btn btn-outline-primary">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Thông tin dự án</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Danh mục:</strong> {{ project.get_category_display }}</p>
+                    <p><strong>Ngày tạo:</strong> {{ project.created_at|date:"d/m/Y" }}</p>
+                    <p><strong>Cập nhật:</strong> {{ project.updated_at|date:"d/m/Y" }}</p>
+                </div>
+            </div>
+            
+            {% if related_projects %}
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5>Dự án liên quan</h5>
+                </div>
+                <div class="card-body">
+                    {% for related in related_projects %}
+                    <div class="mb-3">
+                        <a href="{% url 'portfolio:project_detail' related.slug %}" class="text-decoration-none">
+                            <h6>{{ related.title }}</h6>
+                        </a>
+                        <small class="text-muted">{{ related.get_category_display }}</small>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
